@@ -1451,7 +1451,6 @@ code, pre, kbd, samp, .font-mono {
 @media (max-width: 1024px) {
   .crypto-payment-toolbar,
   .crypto-method-switcher {
-    width: 100%;
     max-width: 100%;
     min-width: 0;
   }
@@ -1493,7 +1492,11 @@ code, pre, kbd, samp, .font-mono {
 }
 
 @media (max-width: 640px) {
+     .crypto-method-switcher { width: 100%; }
+    
   .crypto-selector-menu {
+    box-sizing: border-box;
+    min-width: 0;
     width: calc(100vw - 2rem);
     max-width: calc(100vw - 2rem);
   }
