@@ -12,7 +12,7 @@ function init(){
  if(!root||!host||!trigger||!menu||!search||!detail||!logo||!name||!address)return;
  let data=[],selected="bitcoin",visible=[],lang="";
  const locale=()=>"en",t=()=>L.en;
- const assetUrl=path=>new URL(path,"https://www.erikraft.com").href;
+ const assetUrl=path=>new URL(path,window.location.origin).href;
  const close=()=>{menu.hidden=true;trigger.setAttribute("aria-expanded","false");};
  const open=()=>{menu.hidden=false;trigger.setAttribute("aria-expanded","true");search.focus();};
  function option(n){const b=document.createElement("button");b.type="button";b.className="lang-option crypto-network-option"+(n.id===selected?" active":"")+(n.address?"":" is-unavailable");b.dataset.networkId=n.id;b.setAttribute("role","option");b.setAttribute("aria-selected",String(n.id===selected));const img=document.createElement("img");img.src=assetUrl(n.logo);img.alt="";img.width=30;img.height=30;img.loading="lazy";const info=document.createElement("span");info.className="crypto-network-option-text";const title=document.createElement("strong");title.textContent=n.name;const addr=document.createElement("small");addr.textContent=n.address?short(n.address):n.displayAddress;info.append(title,addr);const state=document.createElement("span");state.className="crypto-network-option-state";state.textContent=n.address?"":(locale()==="en"?"Incomplete":"Incompleto");b.append(img,info,state);return b;}
