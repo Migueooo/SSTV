@@ -5,6 +5,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/img/:path*",
+      "destination": "https://www.erikraft.com/img/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
