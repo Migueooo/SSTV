@@ -186,6 +186,7 @@
               Dark
             </button>
           </div>
+          <a href="#donations" class="mt-2 inline-flex min-h-10 items-center justify-center rounded-lg border border-app-border px-4 py-2 text-sm font-semibold text-app-accent transition-colors hover:bg-app-surface-input">Donate</a>
         </div>
       </header>
 
@@ -775,6 +776,33 @@
         </div>
       </article>
 
+      <section id="donations" class="app-panel mt-6 w-full p-4 sm:p-6" aria-labelledby="donations-heading">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="min-w-0">
+            <h2 id="donations-heading" class="text-lg font-semibold tracking-tight text-app-text">
+              <span data-donation-lang="en">Support SSTV development</span>
+              <span data-donation-lang="pt" hidden>Apoie o desenvolvimento do SSTV</span>
+            </h2>
+            <p class="mt-1 max-w-2xl text-sm leading-relaxed text-app-muted">
+              Choose from 84 cryptocurrency networks. Verify the selected network and address before sending.
+            </p>
+          </div>
+        </div>
+        <div class="crypto-payment-toolbar mt-5">
+          <div class="crypto-method-switcher" id="crypto-method-switcher">
+            <label class="crypto-control-label" data-crypto-label for="crypto-selector-trigger">Payment methods</label>
+            <button type="button" class="crypto-selector-trigger" id="crypto-selector-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="crypto-selector-menu">
+              <span class="crypto-selected-content"><img id="crypto-selected-logo" src="/img/BTC.png" alt="" width="32" height="32"><span class="crypto-selected-text"><strong id="crypto-selected-name">Bitcoin</strong><small id="crypto-selected-address"></small></span></span>
+            </button>
+            <div class="crypto-selector-menu" id="crypto-selector-menu" hidden>
+              <label class="crypto-search-wrap"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="crypto-network-search" placeholder="Search network, ticker or address…" aria-label="Search network, ticker or address…" autocomplete="off" spellcheck="false"></label>
+              <div class="crypto-network-options" id="crypto-network-options" role="listbox" aria-label="Payment methods"></div>
+            </div>
+          </div>
+        </div>
+        <div id="crypto-detail" class="crypto-detail mt-4" aria-live="polite"></div>
+      </section>
+
       <footer
         class="mt-10 border-t border-app-border pt-5 text-sm text-app-muted"
         aria-label="Author and links"
@@ -879,6 +907,9 @@
       </div>
     </div>
 
+    <script src="/vendor/qr-code-styling.js" defer></script>
+    <script src="/crypto-donation.js" defer></script>
+    <script src="/click-sound.js" defer></script>
     <script type="module" src="/src/main.js"></script>
 
     
