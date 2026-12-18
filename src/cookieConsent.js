@@ -13,8 +13,9 @@ function onCookieConsentUpdated() {
 
 export function initCookieConsent() {
   return run({
-    mode: "opt-out",
-    revision: 2,
+    mode: "opt-in",
+    // Re-ask visitors who previously received the opt-out configuration.
+    revision: 3,
     cookie: {
       name: "cc_cookie",
       expiresAfterDays: 182,
@@ -46,7 +47,7 @@ export function initCookieConsent() {
           consentModal: {
             title: "Cookies on this site",
             description:
-              "We use cookies to remember your consent and, if you allow it, your theme (light/dark). Analytics (Google Tag Manager, Microsoft Clarity) run by default; you can turn them off in preferences. All decoding stays in your browser.",
+              "We use cookies to remember your consent and, if you allow it, your theme (light/dark). Analytics (Google Tag Manager and Microsoft Clarity) stay disabled until you enable them in cookie preferences. All decoding stays in your browser.",
             acceptAllBtn: "Accept all",
             acceptNecessaryBtn: "Reject all",
             showPreferencesBtn: "Manage preferences",
@@ -79,7 +80,7 @@ export function initCookieConsent() {
               {
                 title: "Analytics and measurement",
                 description:
-                  "Google Tag Manager and Microsoft Clarity for usage measurement. Enabled by default; turning this off clears related cookies and reloads the page.",
+                  "Google Tag Manager and Microsoft Clarity help measure usage. Disabled by default; enable this category to allow analytics. Turning it off clears related cookies and reloads the page.",
                 linkedCategory: "analytics",
               },
             ],
